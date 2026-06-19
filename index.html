@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Création d'Histoires IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0a1e, #2d1b33, #1a0a1e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 750px;
+            width: 100%;
+            border: 1px solid rgba(180, 100, 200, 0.3);
+            box-shadow: 0 25px 60px rgba(150, 50, 200, 0.3);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c084d8, #a855c7, #d946ef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .slogan {
+            font-size: 1.2rem;
+            color: #d4b0e0;
+            margin-bottom: 30px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .input-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 25px;
+            border: 1px solid rgba(180, 100, 200, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .input-area label {
+            display: block;
+            color: #d4b0e0;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .input-area textarea {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(180, 100, 200, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            color: #f0e0f5;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 80px;
+            transition: 0.3s;
+        }
+
+        .input-area textarea:focus {
+            outline: none;
+            border-color: #a855c7;
+            box-shadow: 0 0 20px rgba(168, 85, 199, 0.2);
+        }
+
+        .input-area textarea::placeholder {
+            color: #8a6a92;
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #a855c7, #d946ef);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            box-shadow: 0 8px 30px rgba(168, 85, 199, 0.3);
+        }
+
+        .btn-generate:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(168, 85, 199, 0.5);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin: 30px 0 25px;
+        }
+
+        .features span {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #c9a8d4;
+            border: 1px solid rgba(180, 100, 200, 0.1);
+        }
+
+        .success-message {
+            background: rgba(168, 85, 199, 0.15);
+            border: 1px solid rgba(168, 85, 199, 0.3);
+            border-radius: 16px;
+            padding: 18px;
+            color: #d4b0e0;
+            font-weight: 500;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .share-buttons button {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(180, 100, 200, 0.2);
+            padding: 10px 22px;
+            border-radius: 30px;
+            color: #d4b0e0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .share-buttons button:hover {
+            background: rgba(168, 85, 199, 0.2);
+            border-color: #a855c7;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #7a5a82;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="icon">✨</div>
+    <h1>Mon Site de Création d'Histoires IA</h1>
+    <p class="slogan">Transformez une simple idée en une histoire complète, avec voix, musique et vidéo, en quelques secondes.</p>
+
+    <div class="input-area">
+        <label>📝 Écris ton idée d'histoire</label>
+        <textarea placeholder="Ex: Un homme pauvre qui devient riche...">Un homme pauvre qui devient riche</textarea>
+    </div>
+
+    <button class="btn-generate" onclick="generateStory()">🚀 Générer l'histoire</button>
+
+    <div class="features">
+        <span>✅ Histoire complète</span>
+        <span>✅ Scènes & dialogues</span>
+        <span>✅ Narration voix off</span>
+        <span>✅ Prompts images/vidéos</span>
+        <span>✅ Musique & effets</span>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        🎉 Votre projet est prêt à être publié.
+    </div>
+
+    <div class="share-buttons">
+        <button>📱 TikTok</button>
+        <button>▶️ YouTube</button>
+        <button>📘 Facebook</button>
+        <button>📸 Instagram</button>
+        <button>🌍 Autres</button>
+    </div>
+
+    <div class="footer">🚀 Une simple idée → Une vidéo complète en un clic</div>
+</div>
+
+<script>
+    function generateStory() {
+        const message = document.getElementById('successMessage');
+        message.classList.add('show');
+        message.textContent = '🎉 Votre projet est prêt à être publié.';
+        message.style.background = 'rgba(168, 85, 199, 0.2)';
+    }
+</script>
+
+</body>
+</html>
